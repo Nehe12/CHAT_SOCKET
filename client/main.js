@@ -1,4 +1,8 @@
-var socket = io.connect('http://172.16.105.194:6677',{'forceNew':true});
+require('dotenv').config();
+const ip = process.env.SOCKET_IP;
+const port = process.env.SOCKET_PORT;
+const socketUrl = `http://${ip}:${port}`;
+var socket = io.connect(socketUrl,{'forceNew':true});
 
 socket.on('messages',function(data){
     // console.log(data);
