@@ -28,6 +28,7 @@ var messages = [{
 // require('dotenv').config();
  dotenv = require ('dotenv');
 dotenv.config();
+// skd
 const ip = process.env.SOCKET_IP;
 const port = process.env.SOCKET_PORT;
 const socketUrl = `http://${ip}:${port}`;
