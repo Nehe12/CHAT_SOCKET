@@ -21,14 +21,14 @@ app.get('/',function(req,res){
 
 var messages = [{
     id:1,
-    text:"welcome to chat private",
-    nickname:"Bootsito"
+    text:"BIENVENIDO AL CHAT",
+    nickname:"ANONIMOS"
 }]
 
-// require('dotenv').config();
- dotenv = require ('dotenv');
+dotenv = require ('dotenv');
 dotenv.config();
-// skd
+
+// require('dotenv').config();
 const ip = process.env.SOCKET_IP;
 const port = process.env.SOCKET_PORT;
 const socketUrl = `http://${ip}:${port}`;
@@ -46,6 +46,19 @@ io.on('connection',function(socket){
 
 
 })
+
+setInterval(function() {
+    console.log("Restableciendo el chat...");
+
+    messages = [{
+        id: 1,
+        text: "El chat ha sido restablecido.",
+        nickname: "Sistema"
+    }];
+
+    io.emit('messages', messages);
+
+}, 86400000);
 
 
 server.listen(6677,function(){

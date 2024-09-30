@@ -28,6 +28,7 @@ function add_message(e){
 }
 
 function render(data) {
+    
     var html = data.map(function(message, index) {
         console.log(message);
         return (
