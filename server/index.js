@@ -25,13 +25,20 @@ var messages = [{
     nickname:"Bootsito"
 }]
 
+require('dotenv').config();
+const ip = process.env.SOCKET_IP;
+const port = process.env.SOCKET_PORT;
+const socketUrl = `http://${ip}:${port}`;
+
 io.on('connection',function(socket){
     console.log(`El equipo con ip ${socket.handshake.address} se ha conectado`);
-    socket.emit('messages',messages)
+    socket.emit('messages',messages);
+    socket.emit('socketUrl',socketUrl);
 
     socket.on('add-message',function(data){
         messages.push(data);
-        socket.emit('messages',messages);
+        // socket.emit('messages',messages);
+        io.emit('messages', messages);
     })
 
 
