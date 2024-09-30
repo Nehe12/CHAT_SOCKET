@@ -25,7 +25,9 @@ var messages = [{
     nickname:"Bootsito"
 }]
 
-require('dotenv').config();
+// require('dotenv').config();
+ dotenv = require ('dotenv');
+dotenv.config();
 const ip = process.env.SOCKET_IP;
 const port = process.env.SOCKET_PORT;
 const socketUrl = `http://${ip}:${port}`;
