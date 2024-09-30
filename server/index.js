@@ -28,7 +28,7 @@ var messages = [{
 require('dotenv').config();
 const ip = process.env.SOCKET_IP;
 const port = process.env.SOCKET_PORT;
-const socketUrl = `https://${ip}:${port}`;
+const socketUrl = `http://${ip}:${port}`;
 
 io.on('connection',function(socket){
     console.log(`El equipo con ip ${socket.handshake.address} se ha conectado`);
@@ -46,6 +46,6 @@ io.on('connection',function(socket){
 
 
 server.listen(6677,function(){
-    console.log(`Servidor corriendo en https://localhost:6677`);
+    console.log(`Servidor corriendo en http://localhost:6677`);
 })
 
